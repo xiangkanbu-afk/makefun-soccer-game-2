@@ -1,6 +1,6 @@
 // Street Cup: Rooftop Derby — submission assembler.
 // Copies game/ and screenshots/ into MAKEFUN_OUTPUT_DIR, then builds the
-// dossier with the kit's buildDossier and writes it to output/dossier.json.
+// dossier with the kit's buildDossier and writes it to dossier.json.
 // Run: MAKEFUN_OUTPUT_DIR=out node main.ts
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -32,7 +32,7 @@ async function stageGame() {
 await stageGame();
 
 const dossier = buildDossier(outDir, caps);
-const dossierPath = join(outDir, 'output', 'dossier.json');
+const dossierPath = join(outDir, 'dossier.json');
 await mkdir(dirname(dossierPath), { recursive: true });
 await writeFile(dossierPath, dossier);
 console.log(`dossier written: ${dossierPath} (${dossier.length} bytes)`);
